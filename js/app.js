@@ -1,5 +1,5 @@
 /* HappyPlace — a research-based, personal well-being checklist for families.
-   All data lives in this browser's localStorage. No accounts, no analytics. */
+   Data lives in this browser's localStorage, with optional per-person Supabase cloud sync. No analytics. */
 (() => {
   "use strict";
 
@@ -688,7 +688,7 @@
     const p = P(); const c = p.calories || {};
     const ft = c.heightIn ? Math.floor(c.heightIn / 12) : "", inch = c.heightIn ? c.heightIn % 12 : "";
     openSheet(`<h2 style="margin-top:0">Calorie target</h2>
-      <p class="small">Used only on this device to estimate your needs with the Mifflin-St Jeor equation, the most accurate standard formula for healthy adults.</p>
+      <p class="small">Kept private to you and used to estimate your needs with the Mifflin-St Jeor equation, the most accurate standard formula for healthy adults.</p>
       <label class="field">Sex (used by the equation)<select id="cSex"><option value="female" ${c.sex !== "male" ? "selected" : ""}>Female</option><option value="male" ${c.sex === "male" ? "selected" : ""}>Male</option></select></label>
       <div class="row"><label class="field" style="flex:1">Height (ft)<input id="cFt" type="number" min="3" max="8" value="${ft}"></label>
         <label class="field" style="flex:1">(in)<input id="cIn" type="number" min="0" max="11" value="${inch}"></label></div>
@@ -897,7 +897,7 @@
       <div class="card"><p>✅ A small core of habits with real evidence behind them</p>
         <p>🧩 Extras each person picks, because what makes one person happy isn't the same for everyone</p>
         <p>📈 Your own patterns, not averages</p>
-        <p>🔒 Private: everything stays on this device</p></div>
+        <p>🔒 Private: only you can see your entries</p></div>
       ${newPersonForm()}
       ${cloudOn() ? `<div class="card"><h3>Already use HappyPlace?</h3><p class="small">Get your progress back on this device.</p>
         <button class="btn ghost" data-action="cloud-start" data-mode="restore">Restore from the cloud</button></div>` : ""}`;

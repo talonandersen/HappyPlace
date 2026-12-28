@@ -840,7 +840,7 @@
 
     h += cloudSummaryForPlan(p);
     h += `<h2>Privacy</h2><div class="card">
-      <p class="small">Your entries are only shown in your own profile. Nothing is uploaded; everything stays in this browser on this device. Monthly recaps are private to you too.</p>
+      <p class="small">Your entries are only shown in your own profile. They're saved in this browser, and if you turn on cloud sync, also to your own private cloud account that only you can read. Monthly recaps are private to you too.</p>
       ${p.pinHash
         ? `<p>🔒 PIN lock is <b>on</b>. Anyone switching to ${esc(p.name)} on this device needs the PIN.</p>
            <div class="row"><button class="btn small ghost" data-action="lock-now">Lock now</button>
